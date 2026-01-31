@@ -1,0 +1,13 @@
+<div *ngIf="client; else notFound" class="card p-3">
+   <img *ngIf="client.photoProfil" [src]="'http://127.0.0.1:8000/uploads/' + client.photoProfil" alt="Photo profil" width="120">
+  <h3>{{ client.nom }} {{ client.prenom }}</h3>
+  <p><strong>Email:</strong> {{ client.email }}</p>
+  <p><strong>Téléphone:</strong> {{ client.telephone }}</p>
+  <p><strong>CIN:</strong> {{ client.cin }}</p>
+  <button class="btn btn-primary mt-3" routerLink="/clients">← Retour à la liste</button>
+</div>
+
+<ng-template #notFound>
+  <p>Client non trouvé</p>
+  <button class="btn btn-primary" routerLink="/clients">← Retour à la liste</button>
+</ng-template>
